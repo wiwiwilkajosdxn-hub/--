@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Библиотека</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Библиотека</h1>
+    <nav><a href="#books">Книги</a> <a href="#add">Добавить</a></nav>
+  </header>
+
+  <main>
+    <section id="books">
+      <h2>Список книг</h2>
+      <table id="bookTable">
+        <thead><tr><th>ID</th><th>Название</th><th>Автор</th><th>Статус</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="add">
+      <h2>Добавить книгу</h2>
+      <form id="bookForm">
+        <input type="text" id="title" placeholder="Название" required>
+        <input type="text" id="author" placeholder="Автор" required>
+        <button type="submit">Добавить</button>
+      </form>
+      <p id="msg"></p>
+    </section>
+  </main>
+
+  <footer><p>© 2026 Библиотека</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

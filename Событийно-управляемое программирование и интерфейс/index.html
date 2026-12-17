@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека - GUI</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        input, select, button { padding: 8px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-danger:hover { background-color: #a71d2a; }
+        .btn-success { background-color: #28a745; }
+        .btn-success:hover { background-color: #1e7e34; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        #status { margin-top: 15px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Учет книг в библиотеке</h2>
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Поиск по названию..." oninput="renderTable()">
+        
+        <select id="typeSelect">
+            <option value="Книга">Книга</option>
+            <option value="Журнал">Журнал</option>
+        </select>
+        
+        <input type="text" id="titleInput" placeholder="Название">
+        <input type="text" id="extraInput" placeholder="Автор / Номер">
+        
+        <button onclick="addItem()">Добавить</button>
+    </div>
+    <table id="booksTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Тип</th>
+                <th>Автор/Номер</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <div id="status">Готово к работе</div>
+</div>
+
+<script>
+    let library = [
+        { id: 1, type: 'Книга', title: 'Война и мир', extra: 'Толстой', isIssued: false },
+        { id: 2, type: 'Журнал', title: 'Наука', extra: '12', isIssued: false },
+        { id: 3, type: 'Книга', title: 'Мастер и Маргарита', extra: 'Булгаков', isIssued: true }
+    ];
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        tbody.innerHTML = '';
+        const filtered = library.filter(item => item.title.toLowerCase().includes(query));
+
+        filtered.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${item.id}</td>
+                <td>${item.title}</td>
+                <td>${item.type}</td>
+                <td>${item.extra}</td>
+                <td style="color: ${item.isIssued ? 'red' : 'green'}; font-weight: bold;">
+                    ${item.isIssued ? 'Выдана' : 'Свободна'}
+                </td>
+                <td>
+                    <button class="btn-success" onclick="toggleIssue(${item.id})">
+                        ${item.isIssued ? 'Вернуть' : 'Выдать'}
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+    function addItem() {
+        const type = document.getElementById('typeSelect').value;
+        const title = document.getElementById('titleInput').value.trim();
+        const extra = document.getElementById('extraInput').value.trim();
+        const statusDiv = document.getElementById('status');
+
+        if (!title || !extra) {
+            statusDiv.innerText = 'Ошибка: Заполните все поля!';
+            statusDiv.style.color = 'red';
+            return;
+        }
+
+        const newItem = {
+            id: library.length > 0 ? Math.max(...library.map(i => i.id)) + 1 : 1,
+            type: type,
+            title: title,
+            extra: extra,
+            isIssued: false
+        };
+
+        library.push(newItem);
+        document.getElementById('titleInput').value = '';
+        document.getElementById('extraInput').value = '';
+        
+        statusDiv.innerText = 'Успешно добавлено: ' + title;
+        statusDiv.style.color = 'green';
+        
+        renderTable();
+    }
+    function toggleIssue(id) {
+        const item = library.find(i => i.id === id);
+        if (item) {
+            item.isIssued = !item.isIssued;
+            document.getElementById('status').innerText = 
+                (item.isIssued ? 'Выдано: ' : 'Возвращено: ') + item.title;
+            document.getElementById('status').style.color = 'blue';
+            renderTable();
+        }
+    }
+    renderTable();
+</script>
+</body>
+</html>

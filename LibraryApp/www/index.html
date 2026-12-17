@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Библиотека</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f9;}
+        .screen { padding: 15px; display: none; }
+        .active { display: block; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 5px; margin-top: 10px; font-size: 16px;}
+        input { width: 95%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px;}
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН 1: Список книг -->
+    <div id="screen-list" class="screen active">
+        <h2>Список книг</h2>
+        <div id="bookList"></div>
+        <button onclick="showScreen('screen-add')">+ Добавить книгу</button>
+    </div>
+
+    <!-- ЭКРАН 2: Добавление книги -->
+    <div id="screen-add" class="screen">
+        <h2>Новая книга</h2>
+        <input type="text" id="newTitle" placeholder="Название книги">
+        <input type="text" id="newAuthor" placeholder="Автор">
+        <button onclick="addBook()">Сохранить</button>
+        <button onclick="showScreen('screen-list')" style="background: gray;">Назад</button>
+    </div>
+
+    <!-- ЭКРАН 3: Детали книги (передача данных) -->
+    <div id="screen-detail" class="screen">
+        <h2>Информация о книге</h2>
+        <div class="card" id="detailInfo"></div>
+        <button onclick="showScreen('screen-list')" style="background: gray;">Назад к списку</button>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
